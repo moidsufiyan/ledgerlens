@@ -122,7 +122,7 @@ def _rule_based_sql_fallback(question: str, last_error: str | None = None) -> st
             "FROM daily GROUP BY service_name"
             ") "
             "SELECT d.usage_date, d.service_name, d.daily_cost_cents, "
-            "ROUND(GREATEST(d.daily_cost_cents - b.median_cost_cents, 0) / 100.0, 2) AS impact_usd "
+            "ROUND((GREATEST(d.daily_cost_cents - b.median_cost_cents, 0) / 100.0)::numeric, 2) AS impact_usd "
             "FROM daily AS d "
             "JOIN baseline AS b ON b.service_name = d.service_name "
             "WHERE d.daily_cost_cents > b.median_cost_cents * 1.5 "
