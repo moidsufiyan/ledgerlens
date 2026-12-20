@@ -1,5 +1,7 @@
 # LedgerLens
 
+**Live API Docs (Swagger UI):** https://ledgerlens-41wv.onrender.com/docs *(free tier may take ~60s to wake on first request)*
+
 **Read-only FinOps & billing anomaly investigation agent built with LangGraph, FastMCP, FastAPI SSE, and Neon PostgreSQL.**
 
 ![Python 3.13](https://img.shields.io/badge/Python-3.13-3776AB?logo=python&logoColor=white)
