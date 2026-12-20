@@ -197,7 +197,7 @@ async def default_sql_planner(
     from langchain_google_genai import ChatGoogleGenerativeAI
 
     llm = ChatGoogleGenerativeAI(
-        model="gemini-2.5-flash",
+        model="gemini-3.5-flash-lite",
         google_api_key=api_key,
         temperature=0,
     )
@@ -210,13 +210,26 @@ async def default_sql_planner(
     prompt = (
         "You are a PostgreSQL analytics engineer. Return ONLY a single read-only SELECT or WITH "
         "query against schema analytics. No markdown, no comments, no semicolons. "
-        "Include an impact_usd column when quantifying financial impact.\n\n"
+        "Include an impact_usd column when quantifying financial impact. "
+        "The analytics dataset covers 2026 (current date: 2026-12-20). When a question mentions a month without a year (e.g., 'November'), use 2026. "
+        "All text values in the database (segment, status, region, service_name) are lowercase. Always use case-insensitive matching such as LOWER(col) = 'value'.\n\n"
         f"Schema:\n{schema_summary}\n\n"
         f"Question: {question}"
         f"{retry_section}"
     )
     response = await llm.ainvoke(prompt)
-    content = response.content if isinstance(response.content, str) else str(response.content)
+    if isinstance(response.content, list):
+        content = "".join(
+            part["text"]
+            for part in response.content
+            if isinstance(part, dict) and part.get("type") == "text"
+        )
+    elif isinstance(getattr(response, "text", None), str):
+        content = response.text
+    elif isinstance(response.content, str):
+        content = response.content
+    else:
+        content = str(response.content)
     return _strip_code_fence(content)
 
 
