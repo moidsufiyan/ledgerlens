@@ -26,5 +26,5 @@ jobs:
         env:
           DATABASE_URL_ADMIN: ${{ secrets.DATABASE_URL_ADMIN }}
           DATABASE_URL_READONLY: ${{ secrets.DATABASE_URL_READONLY }}
-          GOOGLE_API_KEY: "ci-offline-fallback"
+          GOOGLE_API_KEY: ""
         run: pytest tests/ evals/ -v

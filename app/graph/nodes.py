@@ -190,8 +190,12 @@ async def default_sql_planner(
     schema_summary: str,
     last_error: str | None = None,
 ) -> str:
-    api_key = get_settings().google_api_key.strip()
-    if api_key in PLACEHOLDER_API_KEYS:
+    api_key = (get_settings().google_api_key or "").strip()
+    if (
+        not api_key
+        or api_key in PLACEHOLDER_API_KEYS
+        or api_key.startswith(("ci-offline", "your_"))
+    ):
         return _rule_based_sql_fallback(question, last_error)
 
     from langchain_google_genai import ChatGoogleGenerativeAI
