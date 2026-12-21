@@ -11,7 +11,7 @@
 ![PostgreSQL](https://img.shields.io/badge/PostgreSQL-Neon-4169E1?logo=postgresql&logoColor=white)
 ![Docker](https://img.shields.io/badge/Docker-Ready-2496ED?logo=docker&logoColor=white)
 ![Pytest](https://img.shields.io/badge/Pytest-19%20Tests%20%2B%2025%20Evals-0A9EDC?logo=pytest&logoColor=white)
-[![CI](https://github.com/moidsufiyan/ledgerlens/actions/workflows/ci.yml/badge.svg)](https://github.com/moidsufiyan/ledgerlens/actions/workflows/ci.yml)
+[![CI](https://github.com/moidsufiyan/ledgerlens/actions/workflows/ci.yaml/badge.svg)](https://github.com/moidsufiyan/ledgerlens/actions/workflows/ci.yaml)
 
 ## Architecture
 
